@@ -144,14 +144,6 @@ section.more > .wrap > p{color:var(--muted);margin:0 0 14px;max-width:60ch}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--euc);flex:none}
 .check input:checked + span{color:var(--muted);text-decoration:line-through}
 .check small{display:block;color:var(--muted);text-decoration:none}
-.budget-scroll{overflow-x:auto}
-.budget{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:.95rem}
-.budget th,.budget td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
-.budget th{font-size:.8rem;color:var(--muted);font-weight:700}
-.budget td:nth-child(2){white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
-.budget td:nth-child(3){color:var(--muted);min-width:200px}
-.budget tfoot td{border-bottom:0;border-top:2px solid var(--ink)}
-.budget tfoot td:first-child{font-weight:700}
 .town{font-size:1.25rem;font-weight:700;margin:22px 0 10px}
 .town small{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;font-size:.9rem;color:var(--muted);margin-left:8px}
 .eats .addr{color:var(--ink);font-size:.9rem;margin:2px 0 0}
@@ -159,8 +151,6 @@ section.more > .wrap > p{color:var(--muted);margin:0 0 14px;max-width:60ch}
 .eats li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .eats a{font-weight:700}
 .eats p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
-.notes{padding-left:20px;margin:0;max-width:66ch}
-.notes li{margin:8px 0}
 footer{color:var(--muted);font-size:.9rem;padding:36px 0 48px}
 
 @media (max-width:560px){
@@ -221,47 +211,11 @@ footer{color:var(--muted);font-size:.9rem;padding:36px 0 48px}
   </div>
 </section>
 
-<section class="more" id="budget">
-  <div class="wrap">
-    <h2>Rough budget</h2>
-    <p>In AUD. Accommodation is not included. Ticket prices were checked on 22 November 2026. Other rows are estimates.</p>
-    <div class="budget-scroll">
-    <table class="budget">
-      <thead><tr><th>Item</th><th>Cost</th><th>Basis</th></tr></thead>
-      <tbody>
-        <tr><td>Food and coffee</td><td>$1,800 to $2,700</td><td>Estimate. 9 days at $200 to $300 a day. Cooking at the house cuts this.</td></tr>
-        <tr><td>Fuel and tolls</td><td>$500 to $650</td><td>Estimate for one car, about 2,400 to 2,700 km with the day trips. Double it for two cars.</td></tr>
-        <tr><td>Puffing Billy, 29 Dec</td><td>About $297</td><td>Booked. Belgrave to Lakeside return, at the published fares.</td></tr>
-        <tr><td>Penguin Parade, 30 Dec</td><td>About $153</td><td>Tentative. General viewing at the published prices, only if tickets are released.</td></tr>
-        <tr><td>Trains to the city</td><td>Not in the total</td><td>Three or four return trips from Sunshine station on myki. Check the current fares.</td></tr>
-      </tbody>
-      <tfoot><tr><td>Total</td><td>$2,600 to $3,800</td><td>The low end is without the Penguin Parade.</td></tr></tfoot>
-    </table>
-    </div>
-  </div>
-</section>
-
 <section class="more" id="eat">
   <div class="wrap">
     <h2>Cafes and bakeries</h2>
     <p>Many places close or shorten hours between Christmas and New Year. Check before heading over.</p>
     <div id="eats"></div>
-  </div>
-</section>
-
-<section class="more" id="notes">
-  <div class="wrap">
-    <h2>Good to know</h2>
-    <ul class="notes">
-      <li><b>Puffing Billy:</b> booked for Tue 29 Dec, 10:00 Belgrave to Lakeside, returning 12:25. Check-in opens at 9:00 and the train does not wait. On Total Fire Ban days it may switch to diesel or change timetables, and it closes on Catastrophic fire danger days.</li>
-      <li><b>Boxing Day Test:</b> Australia v New Zealand at the MCG, 26 to 30 December, play from 10:30am. Expect crowds around the MCG and on city trains. MCG tours are unlikely to run on Test days.</li>
-      <li><b>Penguin Parade:</b> tentative for Wed 30 Dec. Retail tickets show as booked out, so keep checking for released tickets. Penguins arrive around 8:30pm in December and you leave close to 10pm. Plan a toddler nap and pack warm layers, even in summer.</li>
-      <li><b>New Year’s Eve:</b> family fireworks at 9:30pm, then fireworks and lasers at midnight. Free Celebration Zones at Docklands, Flagstaff Gardens, Treasury Gardens and Kings Domain. Take the train, as CBD roads close.</li>
-      <li><b>Great Ocean Road:</b> the day trip is on New Year’s Day. Expect holiday crowds and some closed shops and cafes, so pack food.</li>
-      <li><b>Lune:</b> four Melbourne shops. Maxi Lune on Lonsdale St stays open until 5pm and is the easiest bet. Holiday hours change each year.</li>
-      <li><b>Fire danger:</b> check the Hazards Near Me (NSW) and VicEmergency apps before each highway and day-trip drive.</li>
-      <li><b>Drive times</b> are approximate driving only. Add stops, and add more for holiday traffic.</li>
-    </ul>
   </div>
 </section>
 
