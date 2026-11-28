@@ -144,6 +144,14 @@ section.more > .wrap > p{color:var(--muted);margin:0 0 14px;max-width:60ch}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--euc);flex:none}
 .check input:checked + span{color:var(--muted);text-decoration:line-through}
 .check small{display:block;color:var(--muted);text-decoration:none}
+.places-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.places{width:100%;min-width:760px;border-collapse:collapse;font-size:.92rem}
+.places th,.places td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.places tbody tr:last-child td{border-bottom:0}
+.places th{font-size:.8rem;color:var(--muted);font-weight:700}
+.places td:first-child{min-width:150px}
+.places td:first-child a{font-weight:700}
+.places td:first-child small{display:block;color:var(--muted);margin-top:2px}
 .town{font-size:1.25rem;font-weight:700;margin:22px 0 10px}
 .town small{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;font-size:.9rem;color:var(--muted);margin-left:8px}
 .eats .addr{color:var(--ink);font-size:.9rem;margin:2px 0 0}
@@ -208,6 +216,34 @@ footer{color:var(--muted);font-size:.9rem;padding:36px 0 48px}
     <h2>Book ahead</h2>
     <p>Peak season. The list shows what is booked and what is still open. Ticks are saved on this device only.</p>
     <ul class="check" id="checklist"></ul>
+  </div>
+</section>
+
+<section class="more" id="kids">
+  <div class="wrap">
+    <h2>City days with the kids</h2>
+    <p>Ideas for the Melbourne days, to pick from. Details were checked on 28 November 2026. Many places have not published their Christmas and New Year hours yet, so check again before each visit. Distances from Sunshine West are estimates.</p>
+    <div class="places-scroll">
+    <table class="places">
+      <thead><tr><th>Place</th><th>Good for</th><th>Tickets and booking</th><th>Open and closed days</th><th>From Sunshine West</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://museumsvictoria.com.au/scienceworks/plan-your-visit/" target="_blank" rel="noopener">Scienceworks</a><small>Spotswood</small></td><td>Hands-on science, best for school-age kids. Planetarium and Lightning Room shows.</td><td>Paid entry for adults. Check the price, as we could not confirm it. Shows are timed and cost $10 extra each. Book show times ahead in the holidays.</td><td>Open daily, 10am to 4:30pm. Closed Christmas Day. Check the hours for 28 Dec and 1 Jan.</td><td>About 11 km, 15 to 20 min drive. Spotswood station is a 10 min walk.</td></tr>
+        <tr><td><a href="https://www.zoo.org.au/werribee/plan-your-visit/" target="_blank" rel="noopener">Werribee Open Range Zoo</a><small>Werribee</small></td><td>Safari bus through open plains. Giraffes, rhinos, elephants.</td><td>Adults from $58. Children under 16 are free in school holidays. The safari bus is included. Book online ahead for the best price.</td><td>Open every day, 9am to 5pm. Last entry 3:30pm.</td><td>About 24 km, 20 to 30 min drive. Free parking.</td></tr>
+        <tr><td><a href="https://www.zoo.org.au/melbourne/plan-your-visit/" target="_blank" rel="noopener">Melbourne Zoo</a><small>Parkville</small></td><td>The city zoo. Easy to pair with the Royal Park playground.</td><td>Adults from $58. Children under 16 are free in school holidays. Book online ahead for the best price.</td><td>Open every day, 9am to 5pm.</td><td>About 15 km, 20 to 30 min drive. Or train to Royal Park station, at the zoo gate.</td></tr>
+        <tr><td><a href="https://whatson.melbourne.vic.gov.au/things-to-do/royal-park" target="_blank" rel="noopener">Royal Park Nature Play</a><small>Parkville</small></td><td>Big playground with sand, water play, logs, rocks and ropes.</td><td>Free. No booking.</td><td>Open public park.</td><td>About 15 km, 20 to 30 min drive. Close to Melbourne Zoo.</td></tr>
+        <tr><td><a href="https://museumsvictoria.com.au/melbournemuseum/plan-your-visit/" target="_blank" rel="noopener">Melbourne Museum</a><small>Carlton</small></td><td>Dinosaurs and a forest gallery. The Children’s Gallery is for ages 5 and under.</td><td>Adults $18, children 16 and under free. Buy online to skip the queue. The Children’s Gallery needs its own free timed ticket (50 min sessions), so book that ahead.</td><td>Open daily, 9am to 5pm. Check the holiday hours. Check that the Children’s Gallery has reopened after its November works.</td><td>About 17 km, 25 to 35 min drive, parking $25. Or train to Parliament station.</td></tr>
+        <tr><td><a href="https://whatson.melbourne.vic.gov.au/things-to-do/carlton-gardens" target="_blank" rel="noopener">Carlton Gardens playground</a><small>Carlton</small></td><td>Maze-themed playground next to the museum.</td><td>Free. No booking.</td><td>Open public gardens.</td><td>Same as Melbourne Museum.</td></tr>
+        <tr><td><a href="https://www.acmi.net.au/visit/" target="_blank" rel="noopener">ACMI</a><small>Federation Square, CBD</small></td><td>Film, TV and video games with lots to touch and play.</td><td>Free entry to the main exhibition. No booking. Special exhibitions and films need tickets.</td><td>Open daily, 10am to 5pm. Closed Christmas Day.</td><td>About 16 km. Train to Flinders Street station, opposite.</td></tr>
+        <tr><td><a href="https://www.slv.vic.gov.au/visit/our-magnificent-spaces/pauline-gandel-childrens-quarter" target="_blank" rel="noopener">State Library Victoria, Children’s Quarter</a><small>CBD</small></td><td>Free indoor play and reading space for children up to 12. Good on a hot or wet day.</td><td>Free. No booking for the space.</td><td>Open daily, 10am to 6pm. Closed Sat 26 Dec and Fri 1 Jan. Open Mon 28 Dec.</td><td>About 16 km. Train to State Library or Melbourne Central station.</td></tr>
+        <tr><td><a href="https://www.visitsealife.com/melbourne/tickets-passes/" target="_blank" rel="noopener">SEA LIFE Melbourne Aquarium</a><small>CBD</small></td><td>Penguins, sharks and a big crocodile. Indoors.</td><td>Paid, and the most expensive on this list. Holiday prices: adult $54, child (2 to 15) $40, under 2 free. Timed entry, so book a date and time ahead.</td><td>Open 7 days, 9:30am to 5pm. Last entry 4pm. Holiday hours are not published yet.</td><td>About 15 km. Train to Southern Cross or Flinders Street, then a 10 min walk.</td></tr>
+        <tr><td><a href="https://qvm.com.au/visit-us/" target="_blank" rel="noopener">Queen Victoria Market</a><small>CBD</small></td><td>Hot jam doughnuts, fruit and food stalls.</td><td>Free. No booking.</td><td>Closed Mondays and Wednesdays. Likely closed Fri 1 Jan. Check the Christmas and New Year trading hours.</td><td>About 15 km. Train to Flagstaff or Melbourne Central station.</td></tr>
+        <tr><td><a href="https://yarratrams.com.au/circle-city-tram" target="_blank" rel="noopener">City Circle tram</a><small>CBD loop</small></td><td>Free ride on a heritage tram. Stops at the museum, the State Library, Fed Square and the aquarium.</td><td>Free. No booking.</td><td>Runs every day, 9:30am to 5pm. Expect changes on New Year’s Eve. Old trams have steps, so fold the pram.</td><td>Train to the CBD, then board at any stop on the loop.</td></tr>
+        <tr><td><a href="https://www.rbg.vic.gov.au/melbourne-gardens/discover-melbourne-gardens/melbourne-gardens-living-collections/the-ian-potter-foundation-childrens-garden/" target="_blank" rel="noopener">Ian Potter Children’s Garden</a><small>Royal Botanic Gardens, South Yarra</small></td><td>Water play, tunnels and a kitchen garden, made for children.</td><td>Free. No booking.</td><td>Open every day in school holidays, 10am to 7:30pm. Normally closed Mondays and Tuesdays.</td><td>About 18 km, 25 to 35 min drive. Or train to Anzac station, then a 10 to 15 min walk.</td></tr>
+        <tr><td><a href="https://lunapark.com.au/tickets/" target="_blank" rel="noopener">Luna Park and St Kilda beach</a><small>St Kilda</small></td><td>Rides by the beach, with small rides for little ones. The beach and pier are free.</td><td>Paid. Unlimited rides: ages 4 to 12 $47, ages 13 and over $57, ages 0 to 3 free. Entry with one ride is $30 at the gate. Book online ahead, as numbers are limited.</td><td>Open every day of the school holidays. Summer hours are not published yet. It can close in bad weather.</td><td>About 21 km, 30 to 40 min drive. No train. Tram 96 or 16 from the city.</td></tr>
+        <tr><td><a href="https://www.legolanddiscoverycentre.com/melbourne/tickets-passes/" target="_blank" rel="noopener">LEGOLAND Discovery Centre</a><small>Chadstone</small></td><td>Indoor LEGO play, aimed at ages 3 to 10.</td><td>Paid, from $28.80 each online. You must book a date and time slot ahead. Sessions are 3 hours. Check the price for under 3s.</td><td>Open daily. Holiday hours are not published yet.</td><td>About 32 km, 35 to 50 min drive. The farthest on this list.</td></tr>
+      </tbody>
+    </table>
+    </div>
   </div>
 </section>
 
