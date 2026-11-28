@@ -51,14 +51,17 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;l
 .tabs button{font:inherit;font-weight:700;font-size:1rem;border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:9px;cursor:pointer}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
-.sum{margin:14px 0 0;max-width:60ch}
+.sum{margin:20px 0 0;max-width:60ch}
 
 .map{margin:20px 0 8px;width:100%;height:auto;display:block}
 .map .rt{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .map .rt.coast{stroke:var(--coast)}
 .map .rt.gor{stroke:var(--ochre)}
 .map .rt.home{stroke:var(--home)}
+.map .rt.city{stroke:var(--euc)}
+.map .rt.tent{stroke-dasharray:9 11}
 .map .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
+.map .draw.rev{stroke-dashoffset:-1}
 .map .draw.d2{animation-delay:1.6s;animation-duration:1.4s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){.map .draw{animation:none;stroke-dashoffset:0}}
@@ -141,6 +144,14 @@ section.more > .wrap > p{color:var(--muted);margin:0 0 14px;max-width:60ch}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--euc);flex:none}
 .check input:checked + span{color:var(--muted);text-decoration:line-through}
 .check small{display:block;color:var(--muted);text-decoration:none}
+.budget-scroll{overflow-x:auto}
+.budget{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:.95rem}
+.budget th,.budget td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+.budget th{font-size:.8rem;color:var(--muted);font-weight:700}
+.budget td:nth-child(2){white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.budget td:nth-child(3){color:var(--muted);min-width:200px}
+.budget tfoot td{border-bottom:0;border-top:2px solid var(--ink)}
+.budget tfoot td:first-child{font-weight:700}
 .town{font-size:1.25rem;font-weight:700;margin:22px 0 10px}
 .town small{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;font-size:.9rem;color:var(--muted);margin-left:8px}
 .eats .addr{color:var(--ink);font-size:.9rem;margin:2px 0 0}
@@ -166,62 +177,34 @@ footer{color:var(--muted);font-size:.9rem;padding:36px 0 48px}
 
 <header class="wrap hero">
   <h1>The long way to Melbourne</h1>
-  <p>Family road trip, 21 to 30 December 2026. Two route options, both ten days. Draft plan, so suggestions are welcome.</p>
+  <p>Family road trip, 26 December 2026 to 3 January 2027. Hume Highway both ways, eight nights at one base. Draft plan, so suggestions are welcome.</p>
 
-  <div class="tabs" role="tablist" aria-label="Route options">
-    <button role="tab" id="tab-coast" aria-controls="panel-coast" data-tab="coast">Coast road down</button>
-    <button role="tab" id="tab-hume" aria-controls="panel-hume" data-tab="hume">Hume both ways</button>
-  </div>
-
-  <div role="tabpanel" id="panel-coast" aria-labelledby="tab-coast">
-    <p class="sum">Down the NSW south coast with one night in Merimbula, two on Phillip Island, then Christmas around Victoria and home via the Hume.</p>
-    <svg class="map" viewBox="0 0 800 412" role="img" aria-label="Schematic route with overnight stays: Merimbula 1 night, Phillip Island 2 nights, Melbourne 4 nights, Apollo Bay 1 night on the Great Ocean Road loop, and Albury 1 night on the drive home">
-      <path class="rt home draw d2" pathLength="1" d="M265 285 C 330 230, 380 190, 440 165 S 560 105, 620 75 S 690 45, 715 40"/>
-      <path class="rt gor draw d2" pathLength="1" d="M265 285 C 220 320, 180 345, 140 352 S 85 352, 72 340 C 120 320, 190 300, 265 285"/>
-      <path class="rt coast draw" pathLength="1" d="M715 40 C 712 70, 700 95, 690 120 S 660 175, 640 205 S 610 250, 590 270 S 520 300, 470 302 S 380 312, 340 330 S 300 350, 290 348 S 270 320, 265 285"/>
-      <circle class="big" cx="715" cy="40" r="9"/><text x="700" y="30" text-anchor="end">Sydney</text>
-      <circle class="pass" cx="470" cy="302" r="5"/><text class="sm" x="470" y="333" text-anchor="middle">Lakes Entrance</text>
-      <g class="stay" transform="translate(640 205)"><circle r="12"/><circle class="m1" cx="-1" r="6"/><circle class="m2" cx="2.2" cy="-2.2" r="5"/></g>
-      <text x="662" y="210">Merimbula</text><text class="n" x="662" y="232">1 night</text>
-      <g class="stay" transform="translate(290 348)"><circle r="12"/><circle class="m1" cx="-1" r="6"/><circle class="m2" cx="2.2" cy="-2.2" r="5"/></g>
-      <text x="300" y="384" text-anchor="middle">Phillip Island</text><text class="n" x="300" y="405" text-anchor="middle">2 nights</text>
-      <g class="stay" transform="translate(265 285)"><circle r="13"/><circle class="m1" cx="-1" r="6.5"/><circle class="m2" cx="2.4" cy="-2.4" r="5.4"/></g>
-      <text x="248" y="250" text-anchor="end">Melbourne</text><text class="n" x="248" y="271" text-anchor="end">4 nights</text>
-      <g class="stay" transform="translate(140 352)"><circle r="12"/><circle class="m1" cx="-1" r="6"/><circle class="m2" cx="2.2" cy="-2.2" r="5"/></g>
-      <text x="120" y="388" text-anchor="middle">Apollo Bay</text><text class="n" x="120" y="408" text-anchor="middle">1 night</text>
-      <g class="stay" transform="translate(440 165)"><circle r="12"/><circle class="m1" cx="-1" r="6"/><circle class="m2" cx="2.2" cy="-2.2" r="5"/></g>
-      <text x="458" y="192">Albury</text><text class="n" x="458" y="213">1 night</text>
-    </svg>
-    <ul class="legend">
-      <li><i style="background:var(--coast)"></i>Coast road down</li>
-      <li><i style="background:var(--euc)"></i>Melbourne days</li>
-      <li><i style="background:var(--ochre)"></i>Day trips</li>
-      <li><i style="background:var(--home)"></i>Hume home</li>
-      <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" style="fill:var(--ink)"/><circle cx="-1" r="5.5" style="fill:var(--surface)"/><circle cx="2" cy="-2" r="4.5" style="fill:var(--ink)"/></svg>Overnight stay</li>
-    </ul>
-  </div>
-
-  <div role="tabpanel" id="panel-hume" aria-labelledby="tab-hume" hidden>
-    <p class="sum">Hume Highway both ways with a night in Albury each way. Less time on the road, about a day and a half more in Melbourne, and Phillip Island as a day trip from the city.</p>
-    <svg class="map" viewBox="0 0 800 412" role="img" aria-label="Schematic route with overnight stays: Albury 2 nights (one each way), Melbourne 6 nights, Phillip Island as a day trip, and Apollo Bay 1 night on the Great Ocean Road">
+  <div id="panel-hume">
+    <p class="sum">One long day on the Hume each way. One house in Sunshine West, in western Melbourne, for the whole stay. Every outing is a day trip by car or a train ride into the city.</p>
+    <svg class="map" viewBox="0 0 800 412" role="img" aria-label="Schematic route: Hume Highway between Sydney and the base in Sunshine West, 8 nights. Day trips to the CBD by train, Belgrave for Puffing Billy, Phillip Island (tentative) and the Great Ocean Road">
       <path class="rt home draw" pathLength="1" d="M715 40 S 690 45, 620 75 S 500 135, 440 165 S 330 230, 265 285"/>
-      <path class="rt gor draw d2" pathLength="1" d="M265 285 C 220 320, 180 345, 140 352 S 85 352, 72 340 C 120 320, 190 300, 265 285"/>
-      <path class="rt gor draw d2" pathLength="1" d="M265 285 C 292 300, 302 325, 290 348"/>
+      <path class="rt gor draw d2" pathLength="1" d="M265 285 C 220 320, 180 345, 140 352"/>
+      <path class="rt gor draw d2" pathLength="1" d="M265 285 C 300 312, 350 318, 400 312"/>
+      <path class="rt gor tent" d="M265 285 C 262 310, 275 330, 290 348"/>
+      <path class="rt city draw d2" pathLength="1" d="M265 285 L 322 286"/>
       <circle class="big" cx="715" cy="40" r="9"/><text x="700" y="30" text-anchor="end">Sydney</text>
-      <g class="stay" transform="translate(440 165)"><circle r="12"/><circle class="m1" cx="-1" r="6"/><circle class="m2" cx="2.2" cy="-2.2" r="5"/></g>
-      <text x="458" y="192">Albury</text><text class="n" x="458" y="213">2 nights, one each way</text>
       <g class="stay" transform="translate(265 285)"><circle r="13"/><circle class="m1" cx="-1" r="6.5"/><circle class="m2" cx="2.4" cy="-2.4" r="5.4"/></g>
-      <text x="248" y="250" text-anchor="end">Melbourne</text><text class="n" x="248" y="271" text-anchor="end">6 nights</text>
+      <text x="248" y="250" text-anchor="end">Sunshine West</text><text class="n" x="248" y="271" text-anchor="end">Base, 8 nights</text>
+      <circle class="pass" cx="322" cy="286" r="6"/>
+      <text x="336" y="280">CBD</text>
+      <circle class="pass" cx="400" cy="312" r="6"/>
+      <text x="414" y="318">Belgrave</text><text class="n" x="414" y="339">Puffing Billy</text>
       <circle class="pass" cx="290" cy="348" r="6"/>
-      <text x="300" y="384" text-anchor="middle">Phillip Island</text><text class="n" x="300" y="405" text-anchor="middle">Day trip</text>
-      <g class="stay" transform="translate(140 352)"><circle r="12"/><circle class="m1" cx="-1" r="6"/><circle class="m2" cx="2.2" cy="-2.2" r="5"/></g>
-      <text x="120" y="388" text-anchor="middle">Apollo Bay</text><text class="n" x="120" y="408" text-anchor="middle">1 night</text>
+      <text x="300" y="384" text-anchor="middle">Phillip Island</text><text class="n" x="300" y="405" text-anchor="middle">Tentative</text>
+      <circle class="pass" cx="140" cy="352" r="6"/>
+      <text x="112" y="388" text-anchor="middle">Great Ocean Road</text><text class="n" x="112" y="408" text-anchor="middle">Day trip</text>
     </svg>
     <ul class="legend">
       <li><i style="background:var(--home)"></i>Hume both ways</li>
-      <li><i style="background:var(--euc)"></i>Melbourne days</li>
+      <li><i style="background:var(--euc)"></i>City by train</li>
       <li><i style="background:var(--ochre)"></i>Day trips</li>
-      <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" style="fill:var(--ink)"/><circle cx="-1" r="5.5" style="fill:var(--surface)"/><circle cx="2" cy="-2" r="4.5" style="fill:var(--ink)"/></svg>Overnight stay</li>
+      <li><i style="background:repeating-linear-gradient(90deg,var(--ochre) 0 6px,transparent 6px 10px)"></i>Tentative</li>
+      <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" style="fill:var(--ink)"/><circle cx="-1" r="5.5" style="fill:var(--surface)"/><circle cx="2" cy="-2" r="4.5" style="fill:var(--ink)"/></svg>Base for the stay</li>
     </ul>
   </div>
 </header>
@@ -233,8 +216,28 @@ footer{color:var(--muted);font-size:.9rem;padding:36px 0 48px}
 <section class="more" id="book">
   <div class="wrap">
     <h2>Book ahead</h2>
-    <p>Peak season. Pick refundable options until everyone has confirmed. Ticks are saved on this device only.</p>
+    <p>Peak season. The list shows what is booked and what is still open. Ticks are saved on this device only.</p>
     <ul class="check" id="checklist"></ul>
+  </div>
+</section>
+
+<section class="more" id="budget">
+  <div class="wrap">
+    <h2>Rough budget</h2>
+    <p>In AUD. Accommodation is not included. Ticket prices were checked on 22 November 2026. Other rows are estimates.</p>
+    <div class="budget-scroll">
+    <table class="budget">
+      <thead><tr><th>Item</th><th>Cost</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Food and coffee</td><td>$1,800 to $2,700</td><td>Estimate. 9 days at $200 to $300 a day. Cooking at the house cuts this.</td></tr>
+        <tr><td>Fuel and tolls</td><td>$500 to $650</td><td>Estimate for one car, about 2,400 to 2,700 km with the day trips. Double it for two cars.</td></tr>
+        <tr><td>Puffing Billy, 29 Dec</td><td>About $297</td><td>Booked. Belgrave to Lakeside return, at the published fares.</td></tr>
+        <tr><td>Penguin Parade, 30 Dec</td><td>About $153</td><td>Tentative. General viewing at the published prices, only if tickets are released.</td></tr>
+        <tr><td>Trains to the city</td><td>Not in the total</td><td>Three or four return trips from Sunshine station on myki. Check the current fares.</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>$2,600 to $3,800</td><td>The low end is without the Penguin Parade.</td></tr></tfoot>
+    </table>
+    </div>
   </div>
 </section>
 
@@ -250,174 +253,111 @@ footer{color:var(--muted);font-size:.9rem;padding:36px 0 48px}
   <div class="wrap">
     <h2>Good to know</h2>
     <ul class="notes">
-      <li><b>Puffing Billy</b> runs daily except Christmas Day. On Total Fire Ban days it may switch to diesel or change timetables, and it closes on Catastrophic fire danger days. 28 Dec is the swap day.</li>
-      <li><b>Boxing Day Test:</b> Australia v New Zealand at the MCG, 26 to 30 December, play from 10:30am. MCG tours are unlikely to run on Test days, so the plan takes in Day 3 on Mon 28 Dec.</li>
-      <li><b>Penguin Parade:</b> penguins arrive around 8:30pm in December and you leave close to 10pm. Plan a toddler nap and pack warm layers, even in summer. Closed 25 December.</li>
+      <li><b>Puffing Billy:</b> booked for Tue 29 Dec, 10:00 Belgrave to Lakeside, returning 12:25. Check-in opens at 9:00 and the train does not wait. On Total Fire Ban days it may switch to diesel or change timetables, and it closes on Catastrophic fire danger days.</li>
+      <li><b>Boxing Day Test:</b> Australia v New Zealand at the MCG, 26 to 30 December, play from 10:30am. Expect crowds around the MCG and on city trains. MCG tours are unlikely to run on Test days.</li>
+      <li><b>Penguin Parade:</b> tentative for Wed 30 Dec. Retail tickets show as booked out, so keep checking for released tickets. Penguins arrive around 8:30pm in December and you leave close to 10pm. Plan a toddler nap and pack warm layers, even in summer.</li>
+      <li><b>New Year’s Eve:</b> family fireworks at 9:30pm, then fireworks and lasers at midnight. Free Celebration Zones at Docklands, Flagstaff Gardens, Treasury Gardens and Kings Domain. Take the train, as CBD roads close.</li>
+      <li><b>Great Ocean Road:</b> the day trip is on New Year’s Day. Expect holiday crowds and some closed shops and cafes, so pack food.</li>
       <li><b>Lune:</b> four Melbourne shops. Maxi Lune on Lonsdale St stays open until 5pm and is the easiest bet. Holiday hours change each year.</li>
-      <li><b>Fire danger:</b> check the Hazards Near Me (NSW) and VicEmergency apps before each coast and day-trip drive.</li>
+      <li><b>Fire danger:</b> check the Hazards Near Me (NSW) and VicEmergency apps before each highway and day-trip drive.</li>
       <li><b>Drive times</b> are approximate driving only. Add stops, and add more for holiday traffic.</li>
     </ul>
   </div>
 </section>
 
-<footer class="wrap">Draft itinerary, last updated 14 November 2026.</footer>
+<footer class="wrap">Draft itinerary, last updated 28 November 2026.</footer>
 
 <script>
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const kinds = {coast:"Coast drive", city:"Melbourne", trip:"Day trip", home:"Hume drive"};
-const penguinLink = "<a href=\"https://www.google.com/maps/search/?api=1&query=Penguin+Parade+Phillip+Island\" target=\"_blank\" rel=\"noopener\">Penguin Parade</a> in the evening. Penguins arrive around 8:30pm. Arrive an hour early and bring warm layers.";
-const cbdWalk = "<a href=\"https://www.google.com/maps/dir/?api=1&origin=Federation+Square+Melbourne&destination=Maxi+Lune+Lonsdale+Street+Melbourne&travelmode=walking&waypoints=Hosier+Lane+Melbourne%7CDegraves+Street+Melbourne%7CBlock+Arcade+Melbourne\" target=\"_blank\" rel=\"noopener\">CBD walk</a>: Flinders Street Station and Fed Square, Hosier Lane, Degraves Street, cake at the Hopetoun Tea Rooms in the Block Arcade.";
-
-/* Days shared by both plans */
-const gor = {id:"dec-25", dow:"Fri", num:"25", mon:"Dec", kind:"trip", title:"Christmas Day on the Great Ocean Road",
-  route:{from:"Melbourne VIC", to:"Apollo Bay VIC", stats:"About 200 km, 3.5 hrs driving", mode:"driving",
-   stops:[
-    {n:"Torquay", q:"Torquay Front Beach VIC", p:"Beach stop where the road begins."},
-    {n:"Split Point Lighthouse", q:"Split Point Lighthouse", wp:true, p:"Short walk to the lighthouse at Aireys Inlet."},
-    {n:"Memorial Arch", q:"Great Ocean Road Memorial Arch", p:"Quick photo stop."},
-    {n:"Lorne", q:"Lorne VIC", wp:true, p:"Picnic Christmas lunch on the foreshore."},
-    {n:"Kennett River", q:"Kennett River VIC", wp:true, p:"Spot koalas in the gum trees along Grey River Road."}
-   ]},
-  plan:["Most of Melbourne is closed today, so it’s the right day to be on the coast.","Pack a picnic. Many cafes along the road will be shut.","The road winds a lot. Plan breaks and have motion sickness supplies handy."],
-  sleep:"Apollo Bay"};
-
-const apostles = {id:"dec-26", dow:"Sat", num:"26", mon:"Dec", kind:"trip", title:"12 Apostles, then back to Melbourne",
-  route:{from:"Apollo Bay VIC", to:"Melbourne VIC", stats:"About 320 km, 4.5 hrs driving", mode:"driving",
-   stops:[
-    {n:"Maits Rest", q:"Maits Rest Rainforest Walk", wp:true, p:"Short rainforest boardwalk loop."},
-    {n:"Twelve Apostles", q:"Twelve Apostles Lookout", wp:true, p:"Arrive by mid-morning, before the tour buses."},
-    {n:"Loch Ard Gorge", q:"Loch Ard Gorge", wp:true, p:"Most dramatic spot on the coast. Steps down to the beach."},
-    {n:"Colac", q:"Colac VIC", p:"Break on the faster inland road home."}
-   ]},
-  plan:["Return inland via Colac rather than retracing the coast. It saves well over an hour.","Quiet evening. Boxing Day crowds are in the city, not out here."],
-  sleep:"Melbourne"};
-
-const puffing = {id:"dec-27", dow:"Sun", num:"27", mon:"Dec", kind:"trip", title:"Puffing Billy and the Dandenongs",
-  route:{from:"Melbourne VIC", to:"Melbourne VIC", stats:"About 1 hr each way", mode:"driving",
-   stops:[
-    {n:"Puffing Billy, Belgrave Station", q:"Puffing Billy Railway Belgrave", wp:true, p:"Pre-booked train. A shorter return ride suits the 2 year old."},
-    {n:"SkyHigh Mount Dandenong", q:"SkyHigh Mount Dandenong", wp:true, p:"City views, gardens and a hedge maze."},
-    {n:"Olinda", q:"Olinda VIC", wp:true, p:"Late lunch in the village tearooms."}
-   ]},
-  plan:["Check the fire danger rating the night before. If it’s a Total Fire Ban day, swap with 28 Dec."],
-  sleep:"Melbourne"};
-
-const mcg = (zooLine) => ({id:"dec-28", dow:"Mon", num:"28", mon:"Dec", kind:"city", title:"Lune, Fitzroy and the MCG",
-  route:{from:"Lune Croissanterie Fitzroy", to:"Melbourne Cricket Ground", stats:"About 40 minutes on foot, or a short tram ride", mode:"walking",
-   stops:[
-    {n:"Fitzroy Gardens", q:"Fitzroy Gardens Melbourne", wp:true, p:"Shady lawns and Cooks’ Cottage on the way."}
-   ]},
-  plan:["Croissants at the original Lune in Fitzroy. Go at opening to beat the queue.","Boxing Day Test, Day 3, Australia v New Zealand, play from 10:30am. Far calmer than Day 1 for the toddler and grandparents.", zooLine, "Pack the car in the evening."],
-  sleep:"Melbourne"});
-
-const toAlbury = {id:"dec-29", dow:"Tue", num:"29", mon:"Dec", kind:"home", title:"Melbourne to Albury",
-  route:{from:"Melbourne VIC", to:"Albury NSW", stats:"About 340 km, 4 hrs driving with the Beechworth detour", mode:"driving",
-   stops:[
-    {n:"Glenrowan", q:"Glenrowan VIC", wp:true, p:"Giant Ned Kelly statue. Quick stop."},
-    {n:"Beechworth Bakery", q:"Beechworth Bakery", wp:true, p:"Lunch in a gold rush town. Pies and vanilla slice."}
-   ]},
-  plan:["Late afternoon by the Murray River at Noreuil Park."],
-  sleep:"Albury"};
-
-const toSydney = {id:"dec-30", dow:"Wed", num:"30", mon:"Dec", kind:"home", title:"Albury to Sydney",
-  route:{from:"Albury NSW", to:"Sydney NSW", stats:"About 555 km, 6 hrs driving", mode:"driving",
-   stops:[
-    {n:"Holbrook", q:"Holbrook Submarine Museum", wp:true, p:"A real submarine in the park. Great first stop."},
-    {n:"Gundagai", q:"Dog on the Tuckerbox Gundagai", wp:true, p:"Dog on the Tuckerbox and lunch."},
-    {n:"Goulburn", q:"Big Merino Goulburn", wp:true, p:"The Big Merino. Last stretch from here."}
-   ]},
-  plan:["Leave early and aim to be home by late afternoon, with New Year’s Eve at home."],
-  sleep:"Home"};
+const base = "Sunshine West VIC";
+const station = "Sunshine Station Melbourne";
 
 const plans = {
- coast: {
-  days: [
-   {id:"dec-21", dow:"Mon", num:"21", mon:"Dec", kind:"coast", title:"Sydney to Merimbula",
-    route:{from:"Sydney NSW", to:"Merimbula NSW", stats:"About 460 km, 6 hrs driving", mode:"driving",
-     stops:[
-      {n:"Kiama Blowhole", q:"Kiama Blowhole NSW", wp:true, p:"First break, about 2 hrs in. Blowhole and lighthouse right by the car park."},
-      {n:"Berry", q:"Berry NSW", wp:true, p:"Early lunch. The Berry Donut Van is the classic stop."},
-      {n:"Central Tilba", q:"Central Tilba NSW", wp:true, p:"Heritage village with a cheese factory and fudge shop. Good 30 minute leg stretch."}
-     ]},
-    plan:["Leave by 8am to get ahead of holiday traffic south of Wollongong.","Evening walk along the Merimbula lake boardwalk. Flat and pram friendly."],
-    sleep:"Merimbula"},
-   {id:"dec-22", dow:"Tue", num:"22", mon:"Dec", kind:"coast", title:"Merimbula to Phillip Island",
-    route:{from:"Merimbula NSW", to:"Cowes VIC", stats:"About 600 km, 7.5 hrs driving. The long day.", mode:"driving",
-     stops:[
-      {n:"Cann River", q:"Cann River VIC", wp:true, p:"About 2 hrs in. Fuel, toilets and snacks before the long forest stretch."},
-      {n:"Lakes Entrance", q:"Lakes Entrance VIC", wp:true, p:"Lunch on the Esplanade, about halfway. Fish and chips by the water."},
-      {n:"Coal Creek Community Park, Korumburra", q:"Coal Creek Community Park and Museum Korumburra", wp:true, p:"Afternoon break. Open space for the kids to run around before the last hour."}
-     ]},
-    plan:["Leave Merimbula by 8am to arrive around 5pm.","Swap drivers at each stop.","Easy dinner and an early night. No penguins tonight."],
-    sleep:"Phillip Island (Cowes)"},
-   {id:"dec-23", dow:"Wed", num:"23", mon:"Dec", kind:"trip", title:"Phillip Island day",
-    route:{from:"Cowes VIC", to:"Penguin Parade Phillip Island", stats:"Short drives around the island", mode:"driving",
-     stops:[
-      {n:"Koala Conservation Reserve", q:"Koala Conservation Reserve Phillip Island", wp:true, p:"Treetop boardwalks, about an hour."},
-      {n:"The Nobbies", q:"Nobbies Centre Phillip Island", wp:true, p:"Cliff-top boardwalk with fur seals offshore."}
-     ]},
-    plan:["Slow morning after yesterday’s drive.","Afternoon on calm Cowes beach, then a long nap for the toddler.", penguinLink],
-    sleep:"Phillip Island (Cowes)"},
-   {id:"dec-24", dow:"Thu", num:"24", mon:"Dec", kind:"coast", title:"To Melbourne, then the CBD on foot",
-    route:{from:"Cowes VIC", to:"Melbourne VIC", stats:"About 140 km, 2 hrs driving", mode:"driving", stops:[]},
-    plan:["Leave Phillip Island by 9am and check in around 11am.","Afternoon " + cbdWalk,"Finish at Maxi Lune on Lonsdale St for croissants (check Christmas Eve hours).","Evening: Myer Christmas windows on Bourke St and the city lights."],
-    sleep:"Melbourne"},
-   gor, apostles, puffing,
-   mcg("Not into cricket? Melbourne Zoo in Parkville instead."),
-   toAlbury, toSydney
-  ],
-  checklist: [
-   ["penguins","Penguin Parade tickets","Wed 23 Dec"],
-   ["stay-coast","Coast stays","Merimbula 21 Dec, Phillip Island 22 and 23 Dec"],
-   ["stay-melb","Melbourne base","24, 26, 27 and 28 Dec. A house or large apartment if friends join"],
-   ["stay-apollo","Apollo Bay stay","Fri 25 Dec. Christmas night, so book early"],
-   ["puffing","Puffing Billy tickets","Sun 27 Dec"],
-   ["cricket","Boxing Day Test tickets","Day 3, Mon 28 Dec, via Ticketek, if going"],
-   ["stay-albury","Albury stay","Tue 29 Dec"]
-  ]
- },
  hume: {
   days: [
-   {id:"dec-21", dow:"Mon", num:"21", mon:"Dec", kind:"home", title:"Sydney to Albury",
-    route:{from:"Sydney NSW", to:"Albury NSW", stats:"About 555 km, 6 hrs driving", mode:"driving",
+   {id:"dec-26", dow:"Sat", num:"26", mon:"Dec", kind:"home", title:"Sydney to Sunshine West",
+    route:{from:"Sydney NSW", to:base, stats:"About 870 km on the Hume. 9 to 10 hrs with stops.", mode:"driving",
      stops:[
       {n:"Goulburn", q:"Big Merino Goulburn", wp:true, p:"About 2 hrs in. Morning tea at the Big Merino."},
       {n:"Gundagai", q:"Dog on the Tuckerbox Gundagai", wp:true, p:"Lunch and the Dog on the Tuckerbox."},
-      {n:"Holbrook", q:"Holbrook Submarine Museum", wp:true, p:"A real submarine in the park. Afternoon leg stretch."}
+      {n:"Holbrook", q:"Holbrook Submarine Museum", wp:true, p:"A real submarine in the park. Afternoon leg stretch."},
+      {n:"Glenrowan", q:"Glenrowan VIC", p:"Giant Ned Kelly statue. Last break before Melbourne."}
      ]},
-    plan:["Leave by 8am.","Evening by the Murray River at Noreuil Park."],
-    sleep:"Albury"},
-   {id:"dec-22", dow:"Tue", num:"22", mon:"Dec", kind:"home", title:"Albury to Melbourne, then the CBD",
-    route:{from:"Albury NSW", to:"Melbourne VIC", stats:"About 325 km, 3.5 hrs driving", mode:"driving",
+    plan:["Leave early to arrive before dark. Take a break about every two hours and share the driving.","It is Boxing Day, so some bakeries and cafes on the way may be closed. Pack snacks.","Check in to the house in Sunshine West. The M80 Ring Road takes you there without the city centre."],
+    sleep:"Sunshine West"},
+   {id:"dec-27", dow:"Sun", num:"27", mon:"Dec", kind:"city", title:"Easy day: local area and CBD cafes",
+    route:{from:station, to:"Maxi Lune Lonsdale Street Melbourne", stats:"A short train ride from Sunshine station to the CBD", mode:"transit",
      stops:[
-      {n:"Glenrowan", q:"Glenrowan VIC", wp:true, p:"Giant Ned Kelly statue. Quick stop."}
+      {n:"Higher Ground", q:"Higher Ground Melbourne", p:"Big, airy cafe on Little Bourke St. Check holiday hours."}
      ]},
-    plan:["Leave Albury by 8:30am and check in around 1pm.","Afternoon " + cbdWalk,"Finish at Maxi Lune on Lonsdale St for croissants. Open until 5pm.","Evening: Myer Christmas windows on Bourke St and the city lights."],
-    sleep:"Melbourne"},
-   {id:"dec-23", dow:"Wed", num:"23", mon:"Dec", kind:"trip", title:"Phillip Island day trip",
-    route:{from:"Melbourne VIC", to:"Penguin Parade Phillip Island", stats:"About 140 km, 2 hrs each way. Back around midnight.", mode:"driving",
+    plan:["Sleep in after the long drive.","Look around the local area and buy groceries for the week.","Optional: CBD cafes in the afternoon. Maxi Lune on Lonsdale St is open until 5pm. Check holiday hours."],
+    sleep:"Sunshine West"},
+   {id:"dec-28", dow:"Mon", num:"28", mon:"Dec", kind:"city", title:"CBD and Flinders Street by train",
+    route:{from:"Flinders Street Station Melbourne", to:"Block Arcade Melbourne", stats:"Train from Sunshine station, then about 1.5 km on foot", mode:"walking",
      stops:[
-      {n:"Koala Conservation Reserve", q:"Koala Conservation Reserve Phillip Island", wp:true, p:"Treetop boardwalks, about an hour."},
-      {n:"The Nobbies", q:"Nobbies Centre Phillip Island", wp:true, p:"Cliff-top boardwalk with fur seals offshore."}
+      {n:"Federation Square", q:"Federation Square Melbourne", wp:true, p:"Across the road from the station."},
+      {n:"Hosier Lane", q:"Hosier Lane Melbourne", wp:true, p:"Street art."},
+      {n:"Degraves Street", q:"Degraves Street Melbourne", wp:true, p:"Laneway cafes. Cake at the Hopetoun Tea Rooms is at the finish."}
      ]},
-    plan:["Easy morning in Melbourne. Scienceworks or a bay beach if the kids need to burn energy.","Leave around 12pm. Koalas from 2pm, then the Nobbies.","Early dinner in Cowes around 5:30pm.", penguinLink,"Leave by 10pm with pyjamas already on, so the kids sleep in the car. Two adults share the drive home."],
-    sleep:"Melbourne"},
-   {id:"dec-24", dow:"Thu", num:"24", mon:"Dec", kind:"city", title:"Market, zoo and Christmas Eve",
-    route:{from:"Queen Victoria Market", to:"Melbourne Zoo", stats:"About 10 minutes by car or tram", mode:"driving",
+    plan:["Take the train from Sunshine station to Flinders Street.","The Boxing Day Test runs from 26 to 30 December. Expect crowds near the MCG and on the trains.","MCG tours do not run during the Test."],
+    sleep:"Sunshine West"},
+   {id:"dec-29", dow:"Tue", num:"29", mon:"Dec", kind:"trip", title:"Puffing Billy",
+    route:{from:base, to:base, stats:"About 1 hr each way via the M80", mode:"driving",
+     stops:[
+      {n:"Puffing Billy, Belgrave Station", q:"Puffing Billy Railway Belgrave", wp:true, p:"Booked: 10:00 Belgrave to Lakeside, returning 12:25. Check-in opens at 9:00."},
+      {n:"Olinda", q:"Olinda VIC", p:"Optional late lunch in the village after the train."},
+      {n:"SkyHigh Mount Dandenong", q:"SkyHigh Mount Dandenong", p:"Optional. City views, gardens and a hedge maze."}
+     ]},
+    plan:["Leave Sunshine West by about 7:45am. The train does not wait.","Bring hats and sunglasses to keep the soot out of eyes.","Check the fire danger rating the night before. On a Total Fire Ban day the train may run on diesel or change times."],
+    sleep:"Sunshine West"},
+   {id:"dec-30", dow:"Wed", num:"30", mon:"Dec", kind:"trip", title:"Tentative: Phillip Island and the Penguin Parade",
+    route:{from:base, to:base, stats:"About 2 hrs each way", mode:"driving",
+     stops:[
+      {n:"The Nobbies", q:"Nobbies Centre Phillip Island", wp:true, p:"Lookout and boardwalk, with fur seals offshore."},
+      {n:"Koala Conservation Reserve", q:"Koala Conservation Reserve Phillip Island", wp:true, p:"Treetop boardwalks."},
+      {n:"Penguin Parade", q:"Penguin Parade Phillip Island", wp:true, p:"Only with tickets. Penguins arrive around 8:30pm."}
+     ]},
+    plan:["Tentative. Retail tickets show as booked out and the tours cost too much. Keep checking for released tickets.","With tickets: the parade is at about 8:30pm, and you are home at about 10:30 to 11pm. Plan a toddler nap and pack warm layers.","Fallback: Phillip Island in the daytime only (the Nobbies, beaches, Koala Conservation Reserve), or a rest day."],
+    sleep:"Sunshine West"},
+   {id:"dec-31", dow:"Thu", num:"31", mon:"Dec", kind:"city", title:"New Year’s Eve in the city",
+    route:{from:station, to:"Flagstaff Gardens Melbourne", stats:"Train from Sunshine station. Do not drive, as CBD roads close.", mode:"transit",
      stops:[]},
-    plan:["Sleep in after the late night.","Late morning at Queen Victoria Market. Hot jam doughnuts from the van. Christmas Eve hours may be shorter.","Afternoon at Melbourne Zoo in Parkville.","Evening: Christmas lights, then an early night."],
-    sleep:"Melbourne"},
-   gor, apostles, puffing,
-   mcg("Not into cricket? Lygon St in Carlton for Brunetti and Pidapipó gelato, then Carlton Gardens playground."),
-   toAlbury, toSydney
+    plan:["Quiet day at the house. Pack a picnic dinner.","Free City of Melbourne Celebration Zone at Flagstaff Gardens. Docklands is the alternative.","Arrive at about 6:00 to 6:30pm. Watch the 9:30pm family fireworks, then leave immediately. Home at about 10:30 to 11pm.","Check the program at <a href=\"https://nye.melbourne.vic.gov.au\" target=\"_blank\" rel=\"noopener\">nye.melbourne.vic.gov.au</a> nearer the date."],
+    sleep:"Sunshine West"},
+   {id:"jan-1", dow:"Fri", num:"1", mon:"Jan", kind:"trip", title:"Great Ocean Road day trip",
+    route:{from:base, to:base, stats:"About 190 km and 3 hrs each way to Apollo Bay", mode:"driving",
+     stops:[
+      {n:"Torquay", q:"Torquay Front Beach VIC", wp:true, p:"Beach stop where the road begins."},
+      {n:"Lorne", q:"Lorne VIC", wp:true, p:"Picnic lunch on the foreshore."},
+      {n:"Apollo Bay", q:"Apollo Bay VIC", wp:true, p:"Turn around here."},
+      {n:"Twelve Apostles (optional)", q:"Twelve Apostles Lookout", p:"Adds about 2 to 3 hrs of driving."}
+     ]},
+    plan:["Most city shops are closed today, so it is a good day for the coast.","Late night before, so leave at about 8:30 to 9am.","Pack a picnic and snacks. Some coastal food places will be closed or full.","Expect holiday traffic. The road winds a lot, so plan breaks. Start back by mid-afternoon."],
+    sleep:"Sunshine West"},
+   {id:"jan-2", dow:"Sat", num:"2", mon:"Jan", kind:"city", title:"City and cafe day, or a rest day",
+    route:{from:"Queen Victoria Market", to:"Federation Square Melbourne", stats:"Train from Sunshine station, then about 2 km on foot with stops", mode:"walking",
+     stops:[
+      {n:"Maxi Lune, Lonsdale St", q:"Maxi Lune Lonsdale Street Melbourne", wp:true, p:"Croissants. Check holiday hours."},
+      {n:"Block Arcade", q:"Block Arcade Melbourne", wp:true, p:"Cake at the Hopetoun Tea Rooms."},
+      {n:"Hosier Lane", q:"Hosier Lane Melbourne", wp:true, p:"Street art, then Degraves Street and Flinders Street Station."}
+     ]},
+    plan:["Do anything missed earlier: Queen Victoria Market, Maxi Lune, the laneways.","Or rest at the house before the drive home.","Pack the car in the evening."],
+    sleep:"Sunshine West"},
+   {id:"jan-3", dow:"Sun", num:"3", mon:"Jan", kind:"home", title:"Sunshine West to Sydney",
+    route:{from:base, to:"Sydney NSW", stats:"About 870 km on the Hume. 9 to 10 hrs with stops.", mode:"driving",
+     stops:[
+      {n:"Holbrook", q:"Holbrook Submarine Museum", wp:true, p:"A real submarine in the park. Morning break."},
+      {n:"Gundagai", q:"Dog on the Tuckerbox Gundagai", wp:true, p:"Dog on the Tuckerbox and lunch."},
+      {n:"Goulburn", q:"Big Merino Goulburn", wp:true, p:"The Big Merino. Last stretch from here."}
+     ]},
+    plan:["Pack, check out and leave early.","It is the last Sunday of the holidays, so expect heavy traffic into Sydney."],
+    sleep:"Home"}
   ],
   checklist: [
-   ["stay-albury","Albury stays","Mon 21 Dec and Tue 29 Dec"],
-   ["stay-melb","Melbourne base","22 to 29 Dec as one booking, so you don’t repack for Apollo Bay on the 25th"],
-   ["penguins","Penguin Parade tickets","Wed 23 Dec"],
-   ["stay-apollo","Apollo Bay stay","Fri 25 Dec. Christmas night, so book early"],
-   ["puffing","Puffing Billy tickets","Sun 27 Dec"],
-   ["cricket","Boxing Day Test tickets","Day 3, Mon 28 Dec, via Ticketek, if going"]
+   ["stay-base","Sunshine West house: booked (refundable until 13 Dec)","26 Dec to 3 Jan. Still comparing alternatives"],
+   ["puffing","Puffing Billy: booked","Tue 29 Dec. 10:00 Belgrave to Lakeside, returning 12:25"],
+   ["penguins","Penguin Parade: tentative","Wed 30 Dec. Retail tickets show as booked out. Keep checking"]
   ]
  }
 };
@@ -439,12 +379,6 @@ const eats = [
  ]},
  {town:"South Yarra", sub:"Melbourne, VIC", items:[
   ["Tivoli Road Bakery","Tivoli Road Bakery South Yarra","Excellent bread and pastries.","3 Tivoli Rd, South Yarra"]
- ]},
- {town:"Berry", sub:"NSW, coast route day 1", items:[
-  ["Berry Donut Van","Berry Donut Van","The classic early lunch stop.","Queen St, Berry"]
- ]},
- {town:"Beechworth", sub:"VIC, drive home 29 Dec", items:[
-  ["Beechworth Bakery","Beechworth Bakery","Pies and vanilla slice.","Ford St, Beechworth"]
  ]}
 ];
 
@@ -529,11 +463,11 @@ document.getElementById("eats").innerHTML = eats.map(g =>
     `<li><a href="${searchUrl(q)}" target="_blank" rel="noopener">${esc(n)}</a><p class="addr">${esc(a)}</p><p>${esc(p)}</p></li>`).join("") +
   `</ul>`).join("");
 
-const tabFromHash = () => location.hash.slice(1).startsWith("hume") ? "hume" : "coast";
+const tabFromHash = () => "hume";
 function syncFromHash(){
   render(tabFromHash());
   const id = location.hash.slice(1);
-  const el = id && id.includes("-dec-") ? document.getElementById(id) : null;
+  const el = id && /-(dec|jan)-/.test(id) ? document.getElementById(id) : null;
   if (el) el.scrollIntoView();
 }
 window.addEventListener("hashchange", syncFromHash);
